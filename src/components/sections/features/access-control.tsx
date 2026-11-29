@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
-import { IconLock, IconSparkles } from "@tabler/icons-react";
+import { IconLock } from "@tabler/icons-react";
 import { cn } from "@/lib/utils";
 import { useRotatingIndex } from "../hero/use-rotating-index";
 import {
@@ -42,7 +42,6 @@ export function AccessControl() {
   );
 
   const roleIndex = pickedRole ?? cyclingRole;
-  const role = accessRoles[roleIndex];
   const allowed = access[roleIndex];
 
   function pickRole(index: number) {
@@ -64,7 +63,8 @@ export function AccessControl() {
   }
 
   return (
-    <div className="mt-auto px-4 pt-2 sm:px-6">
+    // Fades the bottom of the panel; lifted while a control has keyboard focus.
+    <div className="mt-auto px-4 pt-2 [mask-image:linear-gradient(to_bottom,black_68%,transparent)] has-[:focus-visible]:[mask-image:none] sm:px-6">
       <div
         ref={panelRef}
         className="@container overflow-hidden rounded-t-2xl border border-b-0 bg-card text-card-foreground shadow-xl shadow-primary/10 dark:bg-secondary/50 dark:shadow-black/40"
@@ -124,7 +124,7 @@ export function AccessControl() {
           </div>
         </div>
 
-        <ul className="divide-y px-3">
+        <ul className="divide-y px-3 pb-3">
           {dataSources.map((source, index) => {
             const SourceIcon = source.icon;
             const enabled = allowed.includes(source.id);
@@ -134,7 +134,7 @@ export function AccessControl() {
             };
 
             return (
-              <li key={source.id} className="flex h-12 items-center gap-2.5">
+              <li key={source.id} className="flex h-14 items-center gap-2.5">
                 <span
                   style={delay}
                   className={cn(
@@ -195,17 +195,6 @@ export function AccessControl() {
           })}
         </ul>
 
-        <p
-          // Announce only the visitor's own changes, not the automatic cycling.
-          aria-live={pickedRole === null ? "off" : "polite"}
-          className="flex h-11 items-center gap-2 border-t bg-accent/50 px-3 text-xs font-medium text-accent-foreground"
-        >
-          <IconSparkles className="size-3.5 shrink-0" aria-hidden="true" />
-          <span className="truncate">
-            {role.name} answers use {allowed.length} of {dataSources.length}{" "}
-            sources
-          </span>
-        </p>
       </div>
     </div>
   );
