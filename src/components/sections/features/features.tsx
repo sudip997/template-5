@@ -4,13 +4,14 @@ import { motion, MotionConfig } from "motion/react";
 import { Container } from "@/components/container";
 import { cn } from "@/lib/utils";
 import { EASE_OUT } from "../hero/motion";
+import { AccessControl } from "./access-control";
 import { features, featuresHeading, type FeatureId } from "./features-content";
 import { SignalStream } from "./signal-stream";
 
 /** Desktop: two cards, a tall one on the right, and a wide one underneath. */
 const cardLayout: Record<FeatureId, string> = {
   signals: "",
-  second: "",
+  access: "",
   third: "md:col-span-2 lg:col-span-1 lg:row-span-2",
   fourth: "md:col-span-2",
 };
@@ -23,6 +24,21 @@ function VisualPlaceholder() {
       className="mx-6 mb-6 min-h-48 flex-1 rounded-2xl border border-dashed sm:mx-8 sm:mb-8"
     />
   );
+}
+
+function FeatureVisual({ id }: { id: FeatureId }) {
+  switch (id) {
+    case "signals":
+      return (
+        <div className="mt-auto pb-2">
+          <SignalStream />
+        </div>
+      );
+    case "access":
+      return <AccessControl />;
+    default:
+      return <VisualPlaceholder />;
+  }
 }
 
 export function Features() {
@@ -64,13 +80,7 @@ export function Features() {
                   </p>
                 </div>
 
-                {feature.id === "signals" ? (
-                  <div className="mt-auto pb-2">
-                    <SignalStream />
-                  </div>
-                ) : (
-                  <VisualPlaceholder />
-                )}
+                <FeatureVisual id={feature.id} />
               </motion.article>
             ))}
           </div>
