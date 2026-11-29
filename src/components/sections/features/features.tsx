@@ -47,7 +47,7 @@ export function Features() {
       <section
         id="features"
         aria-labelledby="features-heading"
-        className="scroll-mt-20 border-t py-20 sm:py-28"
+        className="scroll-mt-20 py-20 sm:py-28"
       >
         <Container>
           <h2 id="features-heading" className="sr-only">

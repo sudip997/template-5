@@ -67,7 +67,10 @@ function PinnedStory() {
     >
       <div className="sticky top-[max(6rem,calc(50svh-13.5rem))] grid grid-cols-[minmax(0,4fr)_minmax(0,6fr)] gap-12 xl:gap-20">
         <div className="relative h-[27rem]">
-          <div aria-hidden="true" className="absolute inset-y-0 left-0 w-0.5 bg-border">
+          <div
+            aria-hidden="true"
+            className="absolute inset-y-0 left-0 w-0.5 bg-border"
+          >
             <motion.div
               className="size-full origin-top bg-primary"
               style={{ scaleY: scrollYProgress }}
@@ -151,7 +154,7 @@ export function SignalToAction() {
       <section
         id="workflow"
         aria-labelledby="workflow-heading"
-        className="scroll-mt-20 border-t py-20 sm:py-28"
+        className="scroll-mt-20 py-20 sm:py-28"
       >
         <Container>
           <div className="max-w-2xl">
