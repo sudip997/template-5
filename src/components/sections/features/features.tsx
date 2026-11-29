@@ -5,6 +5,7 @@ import { Container } from "@/components/container";
 import { cn } from "@/lib/utils";
 import { EASE_OUT } from "../hero/motion";
 import { AccessControl } from "./access-control";
+import { AgentRun } from "./agent-run";
 import { features, featuresHeading, type FeatureId } from "./features-content";
 import { SignalStream } from "./signal-stream";
 
@@ -12,7 +13,7 @@ import { SignalStream } from "./signal-stream";
 const cardLayout: Record<FeatureId, string> = {
   signals: "",
   access: "",
-  third: "md:col-span-2 lg:col-span-1 lg:row-span-2",
+  agent: "md:col-span-2 lg:col-span-1 lg:row-span-2",
   fourth: "md:col-span-2",
 };
 
@@ -36,6 +37,8 @@ function FeatureVisual({ id }: { id: FeatureId }) {
       );
     case "access":
       return <AccessControl />;
+    case "agent":
+      return <AgentRun />;
     default:
       return <VisualPlaceholder />;
   }
