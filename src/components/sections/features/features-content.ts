@@ -1,18 +1,21 @@
 /**
  * Features copy. Everything here is fictional placeholder content for the
- * template. Cards 2 to 4 are waiting for their final content and visuals.
+ * template. Cards 3 and 4 are waiting for their final content and visuals.
  */
 
 import {
   IconAlertTriangle,
+  IconBrandSlack,
   IconCircleCheck,
   IconCreditCard,
+  IconDatabase,
+  IconHeadset,
   IconMessage,
   IconRoute,
   IconTrendingUp,
 } from "@tabler/icons-react";
 
-export type FeatureId = "signals" | "second" | "third" | "fourth";
+export type FeatureId = "signals" | "access" | "third" | "fourth";
 
 export type Feature = {
   id: FeatureId;
@@ -38,9 +41,10 @@ export const features: readonly Feature[] = [
       "Nexora watches your tools and surfaces what changes, as it happens.",
   },
   {
-    id: "second",
-    title: "Second feature",
-    description: "Add a short line describing what this feature does.",
+    id: "access",
+    title: "Access you control",
+    description:
+      "Nexora answers using only the data each role is allowed to see.",
   },
   {
     id: "third",
@@ -93,3 +97,31 @@ export const liveSignals: readonly LiveSignal[] = [
     icon: IconCreditCard,
   },
 ];
+
+export type SourceId = "crm" | "tickets" | "billing" | "slack";
+
+export const accessPanelTitle = "Data access";
+
+export const dataSources: readonly {
+  id: SourceId;
+  name: string;
+  icon: typeof IconRoute;
+}[] = [
+  { id: "crm", name: "CRM records", icon: IconDatabase },
+  { id: "tickets", name: "Support tickets", icon: IconHeadset },
+  { id: "billing", name: "Billing data", icon: IconCreditCard },
+  { id: "slack", name: "Slack channels", icon: IconBrandSlack },
+];
+
+/** Roles in the order the panel cycles through them, with what each can see. */
+export const accessRoles: readonly {
+  name: string;
+  allowed: readonly SourceId[];
+}[] = [
+  { name: "Admin", allowed: ["crm", "tickets", "billing", "slack"] },
+  { name: "Sales", allowed: ["crm", "tickets", "slack"] },
+  { name: "Support", allowed: ["tickets", "slack"] },
+];
+
+/** How long each role stays on screen. */
+export const accessRoleIntervalMs = 3200;
