@@ -1,6 +1,6 @@
 /**
  * Features copy. Everything here is fictional placeholder content for the
- * template. Cards 3 and 4 are waiting for their final content and visuals.
+ * template. Card 4 is waiting for its final content and visual.
  */
 
 import {
@@ -15,7 +15,7 @@ import {
   IconTrendingUp,
 } from "@tabler/icons-react";
 
-export type FeatureId = "signals" | "access" | "third" | "fourth";
+export type FeatureId = "signals" | "access" | "agent" | "fourth";
 
 export type Feature = {
   id: FeatureId;
@@ -47,9 +47,9 @@ export const features: readonly Feature[] = [
       "Nexora answers using only the data each role is allowed to see.",
   },
   {
-    id: "third",
-    title: "Third feature",
-    description: "Add a short line describing what this feature does.",
+    id: "agent",
+    title: "Agents that do the work",
+    description: "Give Nexora a task and watch it plan, act and report back.",
   },
   {
     id: "fourth",
@@ -125,3 +125,142 @@ export const accessRoles: readonly {
 
 /** How long each role stays on screen. */
 export const accessRoleIntervalMs = 3200;
+
+export type AgentTask = {
+  prompt: string;
+  summary: string;
+  steps: readonly {
+    todo: string;
+    doing: string;
+    done: string;
+    result: string;
+    /** Text the agent writes out while this step runs. */
+    draft?: { label: string; text: string };
+  }[];
+};
+
+export const agentName = "Nexora Agent";
+
+/** Run one after another, then from the top again. */
+export const agentTasks: readonly AgentTask[] = [
+  {
+    prompt: "Follow up with accounts going quiet",
+    summary: "3 follow-ups ready for review",
+    steps: [
+      {
+        todo: "Search CRM records",
+        doing: "Searching CRM records",
+        done: "Searched CRM records",
+        result: "3 accounts",
+      },
+      {
+        todo: "Read support tickets",
+        doing: "Reading support tickets",
+        done: "Read support tickets",
+        result: "5 tickets",
+      },
+      {
+        todo: "Draft follow-ups",
+        doing: "Drafting follow-ups",
+        done: "Drafted follow-ups",
+        result: "3 drafts",
+        draft: {
+          label: "To: account owner",
+          text: "Hi team, we noticed activity has slowed over the last two weeks.",
+        },
+      },
+      {
+        todo: "Notify the owners",
+        doing: "Notifying the owners",
+        done: "Notified the owners",
+        result: "Slack",
+      },
+      {
+        todo: "Schedule a check-in",
+        doing: "Scheduling a check-in",
+        done: "Scheduled a check-in",
+        result: "Booked",
+      },
+    ],
+  },
+  {
+    prompt: "Summarize this week's support tickets",
+    summary: "Summary shared with the support team",
+    steps: [
+      {
+        todo: "Collect new tickets",
+        doing: "Collecting new tickets",
+        done: "Collected new tickets",
+        result: "24 tickets",
+      },
+      {
+        todo: "Group them by topic",
+        doing: "Grouping them by topic",
+        done: "Grouped them by topic",
+        result: "4 topics",
+      },
+      {
+        todo: "Write the summary",
+        doing: "Writing the summary",
+        done: "Wrote the summary",
+        result: "1 page",
+        draft: {
+          label: "Weekly summary",
+          text: "Export requests came up most, largely from mid-market accounts.",
+        },
+      },
+      {
+        todo: "Share with the team",
+        doing: "Sharing with the team",
+        done: "Shared with the team",
+        result: "Slack",
+      },
+      {
+        todo: "Flag urgent items",
+        doing: "Flagging urgent items",
+        done: "Flagged urgent items",
+        result: "2 flagged",
+      },
+    ],
+  },
+  {
+    prompt: "Prepare a renewal brief",
+    summary: "Renewal brief added to the account",
+    steps: [
+      {
+        todo: "Pull contract details",
+        doing: "Pulling contract details",
+        done: "Pulled contract details",
+        result: "1 account",
+      },
+      {
+        todo: "Check product usage",
+        doing: "Checking product usage",
+        done: "Checked product usage",
+        result: "30 days",
+      },
+      {
+        todo: "Draft the brief",
+        doing: "Drafting the brief",
+        done: "Drafted the brief",
+        result: "1 page",
+        draft: {
+          label: "Renewal brief",
+          text: "Usage is steady. Open questions are about exports and seat limits.",
+        },
+      },
+      {
+        todo: "Save to the CRM",
+        doing: "Saving to the CRM",
+        done: "Saved to the CRM",
+        result: "Saved",
+      },
+      {
+        todo: "Remind the owner",
+        doing: "Reminding the owner",
+        done: "Reminded the owner",
+        result: "Monday",
+      },
+    ],
+  },
+];
