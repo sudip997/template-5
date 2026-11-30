@@ -43,7 +43,7 @@ export function AskPanel({ play }: { play: boolean }) {
           {question.slice(0, typedLength)}
           <span className="invisible">{question.slice(typedLength)}</span>
         </p>
-        <span className="grid size-7 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground">
+        <span className="grid size-7 shrink-0 place-items-center rounded-full bg-accent text-accent-foreground">
           <IconArrowUp className="size-4" />
         </span>
       </div>
