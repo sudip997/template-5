@@ -7,6 +7,7 @@ import { EASE_OUT } from "../hero/motion";
 import { AccessControl } from "./access-control";
 import { AgentRun } from "./agent-run";
 import { features, featuresHeading, type FeatureId } from "./features-content";
+import { ScheduleTimeline } from "./schedule-timeline";
 import { SignalStream } from "./signal-stream";
 
 /** Desktop: two cards, a tall one on the right, and a wide one underneath. */
@@ -14,18 +15,8 @@ const cardLayout: Record<FeatureId, string> = {
   signals: "",
   access: "",
   agent: "md:col-span-2 lg:col-span-1 lg:row-span-2",
-  fourth: "md:col-span-2",
+  schedule: "md:col-span-2",
 };
-
-/** Stands in for a card's visual until its content is decided. */
-function VisualPlaceholder() {
-  return (
-    <div
-      aria-hidden="true"
-      className="mx-6 mb-6 min-h-48 flex-1 rounded-2xl border border-dashed sm:mx-8 sm:mb-8"
-    />
-  );
-}
 
 function FeatureVisual({ id }: { id: FeatureId }) {
   switch (id) {
@@ -39,8 +30,8 @@ function FeatureVisual({ id }: { id: FeatureId }) {
       return <AccessControl />;
     case "agent":
       return <AgentRun />;
-    default:
-      return <VisualPlaceholder />;
+    case "schedule":
+      return <ScheduleTimeline />;
   }
 }
 
