@@ -139,9 +139,10 @@ export function AccessControl() {
                   style={delay}
                   className={cn(
                     "grid size-7 shrink-0 place-items-center rounded-lg transition-colors duration-300",
+                    "bg-secondary dark:bg-background",
                     enabled
-                      ? "bg-accent text-accent-foreground"
-                      : "bg-secondary text-muted-foreground dark:bg-background",
+                      ? "text-secondary-foreground"
+                      : "text-muted-foreground",
                   )}
                 >
                   <SourceIcon className="size-4" aria-hidden="true" />

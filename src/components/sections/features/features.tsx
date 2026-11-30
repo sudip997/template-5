@@ -6,7 +6,12 @@ import { cn } from "@/lib/utils";
 import { EASE_OUT } from "../hero/motion";
 import { AccessControl } from "./access-control";
 import { AgentRun } from "./agent-run";
-import { features, featuresHeading, type FeatureId } from "./features-content";
+import {
+  features,
+  featuresHeading,
+  featuresIntro,
+  type FeatureId,
+} from "./features-content";
 import { ScheduleTimeline } from "./schedule-timeline";
 import { SignalStream } from "./signal-stream";
 
@@ -44,11 +49,19 @@ export function Features() {
         className="scroll-mt-20 py-20 sm:py-28"
       >
         <Container>
-          <h2 id="features-heading" className="sr-only">
-            {featuresHeading}
-          </h2>
+          <div className="max-w-2xl">
+            <h2
+              id="features-heading"
+              className="font-heading text-3xl font-bold tracking-tight text-balance sm:text-4xl lg:text-5xl"
+            >
+              {featuresHeading}
+            </h2>
+            <p className="mt-4 text-lg leading-relaxed text-pretty text-muted-foreground">
+              {featuresIntro}
+            </p>
+          </div>
 
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+          <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
             {features.map((feature, index) => (
               <motion.article
                 key={feature.id}
