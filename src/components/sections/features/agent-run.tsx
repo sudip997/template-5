@@ -110,7 +110,7 @@ export function AgentRun() {
       <div
         ref={panelRef}
         aria-hidden="true"
-        className="@container mx-auto flex min-h-144 w-full max-w-md flex-1 flex-col [mask-image:linear-gradient(to_bottom,black_90%,transparent)]"
+        className="@container mx-auto flex min-h-180 w-full max-w-md flex-1 flex-col [mask-image:linear-gradient(to_bottom,black_90%,transparent)] sm:min-h-164 lg:min-h-144"
         onPointerEnter={(event) => {
           if (event.pointerType === "mouse") setHovered(true);
         }}
@@ -155,7 +155,7 @@ export function AgentRun() {
                 return (
                   <li
                     key={`${run.task}-${step.todo}`}
-                    className="relative flex gap-2.5 pb-6 last:pb-0"
+                    className="relative flex gap-2.5 pb-4 last:pb-0"
                   >
                     {!last && (
                       <span className="absolute top-6 bottom-0 left-2.75 w-0.5 bg-border">
@@ -208,6 +208,24 @@ export function AgentRun() {
                         >
                           {step.result}
                         </span>
+                      </div>
+
+                      {/* A step with a draft swaps its subtasks for it while running */}
+                      <div
+                        className={cn(
+                          "grid transition-[grid-template-rows,opacity] duration-500 motion-reduce:transition-none",
+                          step.draft && running
+                            ? "grid-rows-[0fr] opacity-0"
+                            : "grid-rows-[1fr] opacity-100",
+                        )}
+                      >
+                        <ul className="overflow-hidden text-xs leading-5 text-muted-foreground">
+                          {step.subtasks.map((subtask) => (
+                            <li key={subtask} className="truncate">
+                              {subtask}
+                            </li>
+                          ))}
+                        </ul>
                       </div>
 
                       {step.draft && (

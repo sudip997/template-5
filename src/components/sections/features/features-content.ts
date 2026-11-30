@@ -135,6 +135,8 @@ export type AgentTask = {
     doing: string;
     done: string;
     result: string;
+    /** Two short lines shown under the step; a draft replaces them while running. */
+    subtasks: readonly [string, string];
     /** Text the agent writes out while this step runs. */
     draft?: { label: string; text: string };
   }[];
@@ -153,18 +155,21 @@ export const agentTasks: readonly AgentTask[] = [
         doing: "Searching CRM records",
         done: "Searched CRM records",
         result: "3 accounts",
+        subtasks: ["Filtering by last activity", "Ranking by account size"],
       },
       {
         todo: "Read support tickets",
         doing: "Reading support tickets",
         done: "Read support tickets",
         result: "5 tickets",
+        subtasks: ["Opening recent conversations", "Noting unresolved issues"],
       },
       {
         todo: "Draft follow-ups",
         doing: "Drafting follow-ups",
         done: "Drafted follow-ups",
         result: "3 drafts",
+        subtasks: ["Matching tone to each account", "Adding ticket context"],
         draft: {
           label: "To: account owner",
           text: "Hi team, we noticed activity has slowed over the last two weeks.",
@@ -175,12 +180,14 @@ export const agentTasks: readonly AgentTask[] = [
         doing: "Notifying the owners",
         done: "Notified the owners",
         result: "Slack",
+        subtasks: ["Finding each account owner", "Attaching the drafts"],
       },
       {
         todo: "Schedule a check-in",
         doing: "Scheduling a check-in",
         done: "Scheduled a check-in",
         result: "Booked",
+        subtasks: ["Checking owner calendars", "Setting a reminder"],
       },
     ],
   },
@@ -193,18 +200,21 @@ export const agentTasks: readonly AgentTask[] = [
         doing: "Collecting new tickets",
         done: "Collected new tickets",
         result: "24 tickets",
+        subtasks: ["Reading this week's queue", "Removing duplicates"],
       },
       {
         todo: "Group them by topic",
         doing: "Grouping them by topic",
         done: "Grouped them by topic",
         result: "4 topics",
+        subtasks: ["Tagging recurring themes", "Counting tickets per topic"],
       },
       {
         todo: "Write the summary",
         doing: "Writing the summary",
         done: "Wrote the summary",
         result: "1 page",
+        subtasks: ["Picking the main themes", "Linking example tickets"],
         draft: {
           label: "Weekly summary",
           text: "Export requests came up most, largely from mid-market accounts.",
@@ -215,12 +225,14 @@ export const agentTasks: readonly AgentTask[] = [
         doing: "Sharing with the team",
         done: "Shared with the team",
         result: "Slack",
+        subtasks: ["Posting to the support channel", "Pinning the summary"],
       },
       {
         todo: "Flag urgent items",
         doing: "Flagging urgent items",
         done: "Flagged urgent items",
         result: "2 flagged",
+        subtasks: ["Checking response times", "Assigning an owner"],
       },
     ],
   },
@@ -233,18 +245,21 @@ export const agentTasks: readonly AgentTask[] = [
         doing: "Pulling contract details",
         done: "Pulled contract details",
         result: "1 account",
+        subtasks: ["Reading renewal terms", "Noting the renewal date"],
       },
       {
         todo: "Check product usage",
         doing: "Checking product usage",
         done: "Checked product usage",
         result: "30 days",
+        subtasks: ["Reviewing active seats", "Comparing with last month"],
       },
       {
         todo: "Draft the brief",
         doing: "Drafting the brief",
         done: "Drafted the brief",
         result: "1 page",
+        subtasks: ["Summarizing open questions", "Adding usage highlights"],
         draft: {
           label: "Renewal brief",
           text: "Usage is steady. Open questions are about exports and seat limits.",
@@ -255,12 +270,14 @@ export const agentTasks: readonly AgentTask[] = [
         doing: "Saving to the CRM",
         done: "Saved to the CRM",
         result: "Saved",
+        subtasks: ["Finding the account record", "Attaching the brief"],
       },
       {
         todo: "Remind the owner",
         doing: "Reminding the owner",
         done: "Reminded the owner",
         result: "Monday",
+        subtasks: ["Choosing a time", "Sending a calendar note"],
       },
     ],
   },
