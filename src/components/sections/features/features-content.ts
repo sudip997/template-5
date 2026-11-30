@@ -1,6 +1,6 @@
 /**
  * Features copy. Everything here is fictional placeholder content for the
- * template. Card 4 is waiting for its final content and visual.
+ * template.
  */
 
 import {
@@ -15,7 +15,7 @@ import {
   IconTrendingUp,
 } from "@tabler/icons-react";
 
-export type FeatureId = "signals" | "access" | "agent" | "fourth";
+export type FeatureId = "signals" | "access" | "agent" | "schedule";
 
 export type Feature = {
   id: FeatureId;
@@ -52,9 +52,10 @@ export const features: readonly Feature[] = [
     description: "Give Nexora a task and watch it plan, act and report back.",
   },
   {
-    id: "fourth",
-    title: "Fourth feature",
-    description: "Add a short line describing what this feature does.",
+    id: "schedule",
+    title: "Always on schedule",
+    description:
+      "Set it once. Nexora runs your reports, checks and follow-ups on time.",
   },
 ];
 
@@ -263,4 +264,40 @@ export const agentTasks: readonly AgentTask[] = [
       },
     ],
   },
+];
+
+export const weekDays = ["Mon", "Tue", "Wed", "Thu", "Fri"] as const;
+
+/** Where "Now" comes to rest, in days from Monday morning: midday Thursday. */
+export const scheduleNow = 3.5;
+
+/**
+ * Recurring tasks across the week. `start` and `end` are in days from Monday
+ * morning (0 to 5); keep bars at least 1.1 days wide so their names fit.
+ */
+export const scheduledTasks: readonly {
+  name: string;
+  day: (typeof weekDays)[number];
+  start: number;
+  end: number;
+  /** Shown once the task has finished. */
+  result?: string;
+}[] = [
+  {
+    name: "Monday briefing",
+    day: "Mon",
+    start: 0.05,
+    end: 1.4,
+    result: "Sent to #sales",
+  },
+  {
+    name: "Account health check",
+    day: "Tue",
+    start: 0.7,
+    end: 2.3,
+    result: "4 accounts flagged",
+  },
+  { name: "Ticket digest", day: "Wed", start: 2.3, end: 4.1 },
+  { name: "Renewal reminders", day: "Thu", start: 3.6, end: 4.95 },
+  { name: "Weekly report", day: "Fri", start: 3.85, end: 4.98 },
 ];
