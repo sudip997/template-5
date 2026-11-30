@@ -145,10 +145,10 @@ export function ScheduleTimeline() {
 
               {/* The "Now" line */}
               <div
-                className="absolute inset-y-0 w-0.5 -translate-x-1/2 bg-secondary-foreground"
+                className="absolute inset-y-0 w-0.5 -translate-x-1/2 bg-muted-foreground"
                 style={{ left: weekPosition(now) }}
               >
-                <span className="absolute top-0 left-1/2 -translate-x-1/2 rounded-full bg-secondary-foreground px-2 py-0.5 text-[10px] font-semibold text-primary-foreground">
+                <span className="absolute top-0 left-1/2 -translate-x-1/2 rounded-full bg-muted-foreground px-2 py-0.5 text-[10px] font-semibold text-primary-foreground">
                   Now
                 </span>
               </div>
