@@ -30,8 +30,9 @@ export type LiveSignal = {
   icon: typeof IconRoute;
 };
 
-/** Read by screen readers only; the grid itself has no visible heading. */
 export const featuresHeading = "Features";
+export const featuresIntro =
+  "Spot what changes, control who sees it and let Nexora handle the follow-through, right on schedule.";
 
 export const features: readonly Feature[] = [
   {

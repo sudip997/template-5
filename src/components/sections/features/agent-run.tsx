@@ -161,7 +161,7 @@ export function AgentRun() {
                       <span className="absolute top-6 bottom-0 left-2.75 w-0.5 bg-border">
                         <span
                           className={cn(
-                            "absolute inset-0 origin-top bg-secondary-foreground transition-transform duration-500 motion-reduce:transition-none",
+                            "absolute inset-0 origin-top bg-muted-foreground/40 transition-transform duration-500 motion-reduce:transition-none",
                             done ? "scale-y-100" : "scale-y-0",
                           )}
                         />
@@ -172,7 +172,7 @@ export function AgentRun() {
                       className={cn(
                         "grid size-6 shrink-0 place-items-center rounded-full border-2 transition-colors duration-300",
                         done &&
-                          "border-secondary-foreground bg-secondary-foreground text-primary-foreground",
+                          "border-muted-foreground/40 bg-secondary text-secondary-foreground dark:bg-background",
                         running &&
                           "border-transparent text-secondary-foreground",
                       )}
