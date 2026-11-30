@@ -161,7 +161,7 @@ export function AgentRun() {
                       <span className="absolute top-6 bottom-0 left-2.75 w-0.5 bg-border">
                         <span
                           className={cn(
-                            "absolute inset-0 origin-top bg-primary transition-transform duration-500 motion-reduce:transition-none",
+                            "absolute inset-0 origin-top bg-secondary-foreground transition-transform duration-500 motion-reduce:transition-none",
                             done ? "scale-y-100" : "scale-y-0",
                           )}
                         />
@@ -172,8 +172,9 @@ export function AgentRun() {
                       className={cn(
                         "grid size-6 shrink-0 place-items-center rounded-full border-2 transition-colors duration-300",
                         done &&
-                          "border-primary bg-primary text-primary-foreground",
-                        running && "border-transparent text-primary",
+                          "border-secondary-foreground bg-secondary-foreground text-primary-foreground",
+                        running &&
+                          "border-transparent text-secondary-foreground",
                       )}
                     >
                       {done && <IconCheck className="size-3.5" stroke={3} />}
@@ -201,9 +202,7 @@ export function AgentRun() {
                           className={cn(
                             // Left out on narrow cards, so each step stays on one line.
                             "hidden shrink-0 text-xs text-muted-foreground transition-opacity duration-300 @[19rem]:inline",
-                            done
-                              ? "opacity-100"
-                              : "opacity-0",
+                            done ? "opacity-100" : "opacity-0",
                           )}
                         >
                           {step.result}
