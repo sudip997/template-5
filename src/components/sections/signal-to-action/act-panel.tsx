@@ -30,7 +30,7 @@ export function ActPanel({ play }: { play: boolean }) {
               {index > 0 && (
                 <motion.li
                   role="presentation"
-                  className="mx-auto h-7 w-0.5 origin-top bg-muted-foreground/30"
+                  className="mx-auto h-7 w-0.5 origin-top bg-primary/50"
                   initial={{ scaleY: 0 }}
                   animate={play ? { scaleY: 1 } : undefined}
                   transition={{ duration: 0.3, delay: index * 0.45 - 0.2 }}

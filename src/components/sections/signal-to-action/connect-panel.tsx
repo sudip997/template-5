@@ -91,7 +91,7 @@ export function ConnectPanel({ play }: { play: boolean }) {
           <svg
             viewBox="0 0 100 300"
             preserveAspectRatio="none"
-            className="h-full min-w-0 flex-1 text-primary"
+            className="h-full min-w-0 flex-1 text-primary/50"
             fill="none"
           >
             {connectors.map((path) => (
