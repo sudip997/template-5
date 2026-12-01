@@ -12,8 +12,9 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-urbanist), var(--font-geist-sans), ui-sans-serif,
-    system-ui, sans-serif;
+  --font-heading:
+    var(--font-urbanist), var(--font-geist-sans), ui-sans-serif, system-ui,
+    sans-serif;
   --color-brand-bright: var(--brand-bright);
   --color-brand-soft: var(--brand-soft);
   --color-brand-pale: var(--brand-pale);
@@ -140,7 +141,8 @@
   body {
     @apply bg-background text-foreground;
   }
-  button:not(:disabled), [role="button"]:not(:disabled) {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
     cursor: pointer;
   }
   html {
