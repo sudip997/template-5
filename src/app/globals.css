@@ -210,3 +210,25 @@
     animation: none;
   }
 }
+
+/* Testimonials: the active tab's line fills, then the next story shows. */
+@keyframes testimonial-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.testimonial-progress {
+  transform-origin: left;
+  animation: testimonial-progress linear forwards;
+}
+
+/* No animation means no auto-switching; the line just marks the active tab. */
+@media (prefers-reduced-motion: reduce) {
+  .testimonial-progress {
+    animation: none;
+  }
+}
