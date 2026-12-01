@@ -8,11 +8,7 @@ import { Container } from "@/components/container";
 import { cn } from "@/lib/utils";
 import { EASE_OUT } from "../hero/motion";
 import { teamViews } from "./team-views";
-import {
-  useCases,
-  useCasesHeading,
-  useCasesIntro,
-} from "./use-cases-content";
+import { useCases, useCasesHeading, useCasesIntro } from "./use-cases-content";
 
 const panel: Variants = {
   hidden: { opacity: 0, transition: { duration: 0 } },
@@ -155,9 +151,9 @@ export function UseCases() {
                       <figcaption className="text-xs font-medium text-muted-foreground">
                         They ask
                       </figcaption>
-                      <blockquote className="mt-2 flex items-center gap-3 rounded-xl border bg-card px-4 py-3 shadow-xs">
+                      <blockquote className="mt-2 flex items-center gap-3 rounded-xl border border-primary/40 bg-accent px-4 py-3 shadow-xs">
                         <IconSparkles
-                          className="size-4 shrink-0 text-muted-foreground"
+                          className="size-4 shrink-0 text-primary"
                           aria-hidden="true"
                         />
                         <p className="text-sm font-medium">
@@ -186,13 +182,13 @@ export function UseCases() {
                   </div>
 
                   {/* Stage: a faint dot grid holding the team's product view */}
-                  <div className="flex min-w-0 rounded-3xl bg-secondary/70 bg-[radial-gradient(color-mix(in_oklab,var(--muted-foreground)_22%,transparent)_1px,transparent_1px)] bg-size-[18px_18px] p-3 sm:p-8 dark:bg-card">
+                  <div className="flex min-w-0 rounded-3xl bg-[radial-gradient(color-mix(in_oklab,var(--muted-foreground)_22%,transparent)_1px,transparent_1px)] bg-size-[18px_18px] p-3 sm:p-8">
                     <div className="mx-auto flex w-full max-w-xl min-w-0 flex-col overflow-hidden rounded-2xl border bg-card text-card-foreground shadow-2xl shadow-primary/10 lg:self-center dark:shadow-black/40">
                       <div className="flex h-11 shrink-0 items-center justify-between gap-3 border-b bg-secondary/60 px-4">
                         <span className="truncate text-xs font-medium">
                           {useCase.viewTitle}
                         </span>
-                        <span className="shrink-0 rounded-full border bg-card px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
+                        <span className="shrink-0 rounded-full border bg-accent px-2 py-0.5 text-[11px] font-medium text-accent-foreground">
                           Sample data
                         </span>
                       </div>

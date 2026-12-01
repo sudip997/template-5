@@ -30,7 +30,7 @@ const panel: Variants = {
 
 const rise: Variants = {
   hidden: { opacity: 0, y: 10 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: EASE_OUT } },
+  show: { opacity: 1, y: 0, transition: { duration: 1.5, ease: EASE_OUT } },
 };
 
 /**
@@ -144,7 +144,7 @@ export function Testimonials() {
                         <p className="text-xs font-medium text-muted-foreground">
                           What they automated
                         </p>
-                        <span className="shrink-0 rounded-full border px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
+                        <span className="shrink-0 rounded-full border px-2 py-0.5 text-[11px] font-medium bg-accent text-accent-foreground">
                           Sample story
                         </span>
                       </div>
