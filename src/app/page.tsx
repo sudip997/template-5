@@ -3,6 +3,7 @@ import { Hero } from "@/components/sections/hero/hero";
 import { LogoCloud } from "@/components/sections/logo-cloud/logo-cloud";
 import { Navbar } from "@/components/sections/navbar/navbar";
 import { SignalToAction } from "@/components/sections/signal-to-action/signal-to-action";
+import { Testimonials } from "@/components/sections/testimonials/testimonials";
 import { UseCases } from "@/components/sections/use-cases/use-cases";
 
 export default function Home() {
@@ -15,6 +16,7 @@ export default function Home() {
         <SignalToAction />
         <Features />
         <UseCases />
+        <Testimonials />
       </main>
     </>
   );
