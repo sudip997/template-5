@@ -239,19 +239,21 @@
    slides by one group (a third of its width), so the loop has no seam. */
 @keyframes integrations-marquee {
   to {
-    transform: translateX(calc(-100% / 3));
+    transform: translate3d(calc(-100% / 3), 0, 0);
   }
 }
 
 .integrations-track {
   animation: integrations-marquee var(--marquee-duration, 70s) linear infinite;
+  /* Keep the track on its own compositor layer so the edge mask never forces a
+     repaint mid-scroll. */
+  will-change: transform;
 }
 
 .integrations-track[data-direction="right"] {
   animation-direction: reverse;
 }
 
-.integrations-row:hover .integrations-track,
 .integrations-section[data-active="false"] .integrations-track {
   animation-play-state: paused;
 }
