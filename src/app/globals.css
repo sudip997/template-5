@@ -234,3 +234,48 @@
     animation: none;
   }
 }
+
+/* Integrations: two marquee rows. The track holds three identical groups and
+   slides by one group (a third of its width), so the loop has no seam. */
+@keyframes integrations-marquee {
+  to {
+    transform: translateX(calc(-100% / 3));
+  }
+}
+
+.integrations-track {
+  animation: integrations-marquee var(--marquee-duration, 70s) linear infinite;
+}
+
+.integrations-track[data-direction="right"] {
+  animation-direction: reverse;
+}
+
+.integrations-row:hover .integrations-track,
+.integrations-section[data-active="false"] .integrations-track {
+  animation-play-state: paused;
+}
+
+/* Fade both ends of a row into the page background. */
+.integrations-fade {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 clamp(1.5rem, 10%, 8rem),
+    #000 calc(100% - clamp(1.5rem, 10%, 8rem)),
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 clamp(1.5rem, 10%, 8rem),
+    #000 calc(100% - clamp(1.5rem, 10%, 8rem)),
+    transparent
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .integrations-track {
+    animation: none;
+  }
+}
