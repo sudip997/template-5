@@ -1,6 +1,6 @@
 import { Features } from "@/components/sections/features/features";
 import { Hero } from "@/components/sections/hero/hero";
-import { LogoCloud } from "@/components/sections/logo-cloud/logo-cloud";
+// import { LogoCloud } from "@/components/sections/logo-cloud/logo-cloud";
 import { Navbar } from "@/components/sections/navbar/navbar";
 import { Pricing } from "@/components/sections/pricing/pricing";
 import { SignalToAction } from "@/components/sections/signal-to-action/signal-to-action";
@@ -13,7 +13,7 @@ export default function Home() {
       <Navbar />
       <main className="flex-1">
         <Hero />
-        <LogoCloud />
+        {/* <LogoCloud /> */}
         <SignalToAction />
         <Features />
         <UseCases />
