@@ -1,3 +1,4 @@
+import { Faq } from "@/components/sections/faq/faq";
 import { Features } from "@/components/sections/features/features";
 import { Hero } from "@/components/sections/hero/hero";
 import { Integrations } from "@/components/sections/integrations/integrations";
@@ -19,6 +20,7 @@ export default function Home() {
         <Testimonials />
         <Integrations />
         <Pricing />
+        <Faq />
       </main>
     </>
   );
