@@ -25,7 +25,7 @@ export function Integrations() {
     <section
       id="integrations"
       aria-labelledby="integrations-heading"
-      className="pt-4 pb-20 sm:pb-24"
+      className="pt-4 pb-24 sm:pb-28"
     >
       {/* <Container>
         <h2
@@ -48,7 +48,7 @@ export function Integrations() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.6, ease: EASE_OUT }}
-        className="mt-8 space-y-3 sm:space-y-4"
+        className="space-y-3 sm:space-y-4 px-10"
       >
         <MarqueeRow
           items={integrationsTopRow}
