@@ -236,14 +236,16 @@
 }
 
 /* Integrations: two marquee rows. The track holds three identical groups and
-   slides by one group (a third of its width), so the loop has no seam. */
+   slides by exactly one group. `--marquee-shift` is that width in pixels,
+   measured in marquee-row.tsx: a plain pixel translate stays on the GPU, and
+   the animation waits for it (data-ready) instead of guessing. */
 @keyframes integrations-marquee {
   to {
-    transform: translate3d(calc(-100% / 3), 0, 0);
+    transform: translate3d(var(--marquee-shift), 0, 0);
   }
 }
 
-.integrations-track {
+.integrations-track[data-ready="true"] {
   animation: integrations-marquee var(--marquee-duration, 70s) linear infinite;
 }
 
