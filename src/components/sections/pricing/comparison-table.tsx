@@ -8,7 +8,9 @@ import {
 
 function Value({ value }: { value: ComparisonValue }) {
   if (typeof value === "string") {
-    return <span className="text-sm text-muted-foreground">{value}</span>;
+    return (
+      <span className="text-xs text-muted-foreground sm:text-sm">{value}</span>
+    );
   }
 
   return value ? (
@@ -27,14 +29,18 @@ function Value({ value }: { value: ComparisonValue }) {
   );
 }
 
-/** Every feature, grouped, one column per plan. The featured plan is tinted. */
+/**
+ * Every feature, grouped, one column per plan. The featured plan is tinted.
+ * The columns share the width of the screen, so it never scrolls sideways:
+ * on phones the labels wrap and the text steps down a size.
+ */
 export function ComparisonTable() {
   return (
-    <div className="overflow-x-auto rounded-2xl border bg-card">
-      <table className="w-full min-w-136 table-fixed border-collapse text-left">
+    <div className="overflow-hidden rounded-2xl border bg-card">
+      <table className="w-full table-fixed border-collapse text-left">
         <caption className="sr-only">Feature comparison by plan</caption>
         <colgroup>
-          <col className="w-[34%]" />
+          <col className="w-[37%] sm:w-[34%]" />
           <col />
           <col />
           <col />
@@ -43,7 +49,7 @@ export function ComparisonTable() {
           <tr>
             <th
               scope="col"
-              className="px-4 py-4 text-xs font-medium text-muted-foreground sm:px-6"
+              className="px-3 py-4 text-xs font-medium text-muted-foreground sm:px-6"
             >
               Features
             </th>
@@ -52,7 +58,7 @@ export function ComparisonTable() {
                 key={plan.id}
                 scope="col"
                 className={cn(
-                  "px-2 py-4 text-center font-heading text-base font-bold",
+                  "px-1 py-4 text-center font-heading text-sm font-bold sm:px-2 sm:text-base",
                   plan.featured && "bg-accent/60 text-accent-foreground",
                 )}
               >
@@ -67,7 +73,7 @@ export function ComparisonTable() {
               <th
                 scope="colgroup"
                 colSpan={4}
-                className="border-t bg-secondary/60 px-4 py-2.5 text-xs font-medium text-muted-foreground sm:px-6 dark:bg-secondary/40"
+                className="border-t bg-secondary/60 px-3 py-2.5 text-xs font-medium text-muted-foreground sm:px-6 dark:bg-secondary/40"
               >
                 {group.name}
               </th>
@@ -76,7 +82,7 @@ export function ComparisonTable() {
               <tr key={row.label} className="border-t">
                 <th
                   scope="row"
-                  className="px-4 py-3.5 text-sm font-normal sm:px-6"
+                  className="px-3 py-3 text-[13px] leading-snug font-normal text-pretty wrap-break-word sm:px-6 sm:py-3.5 sm:text-sm"
                 >
                   {row.label}
                 </th>
@@ -84,7 +90,7 @@ export function ComparisonTable() {
                   <td
                     key={plan.id}
                     className={cn(
-                      "px-2 py-3.5 text-center",
+                      "px-1 py-3 text-center leading-tight wrap-break-word sm:px-2 sm:py-3.5",
                       plan.featured && "bg-accent/40",
                     )}
                   >
