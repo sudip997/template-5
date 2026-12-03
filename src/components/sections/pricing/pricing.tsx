@@ -171,7 +171,7 @@ function PlanCard({ plan, billing }: { plan: Plan; billing: Billing }) {
             variant: plan.featured ? "default" : "outline",
             size: "lg",
           }),
-          "mt-6 h-11 w-full text-sm",
+          "mt-6 h-11 w-full text-sm rounded-xl",
         )}
       >
         {plan.cta}
