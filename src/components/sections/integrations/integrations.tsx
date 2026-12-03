@@ -1,7 +1,6 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useInView, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { Container } from "@/components/container";
 import { EASE_OUT } from "../hero/motion";
 import {
@@ -13,22 +12,20 @@ import { MarqueeRow } from "./marquee-row";
 
 /**
  * Two rows of connected apps drifting in opposite directions, faded at both
- * edges. Hovering a row pauses just that row, and scrolling pauses off screen.
+ * edges. Hovering a row (with a mouse) pauses just that row. The scrolling itself is
+ * pure CSS, with no React state in the way, so it can never be paused by a
+ * re-render.
  */
 export function Integrations() {
   const reduceMotion = useReducedMotion();
-  const sectionRef = useRef<HTMLElement>(null);
-  const inView = useInView(sectionRef, { margin: "200px 0px" });
 
   const allIntegrations = [...integrationsTopRow, ...integrationsBottomRow];
 
   return (
     <section
       id="integrations"
-      ref={sectionRef}
-      data-active={inView}
       aria-labelledby="integrations-heading"
-      className="integrations-section pt-4 pb-20 sm:pb-24"
+      className="pt-4 pb-20 sm:pb-24"
     >
       <Container>
         <h2
