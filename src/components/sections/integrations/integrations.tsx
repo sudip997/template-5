@@ -13,7 +13,7 @@ import { MarqueeRow } from "./marquee-row";
 
 /**
  * Two rows of connected apps drifting in opposite directions, faded at both
- * edges. Scrolling pauses only while the section is off screen.
+ * edges. Hovering a row pauses just that row, and scrolling pauses off screen.
  */
 export function Integrations() {
   const reduceMotion = useReducedMotion();

@@ -254,6 +254,8 @@
   animation-direction: reverse;
 }
 
+/* Hovering one row freezes only that row; the other keeps moving. */
+.integrations-row:hover .integrations-track,
 .integrations-section[data-active="false"] .integrations-track {
   animation-play-state: paused;
 }
