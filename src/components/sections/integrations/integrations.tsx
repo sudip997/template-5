@@ -48,7 +48,7 @@ export function Integrations() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.6, ease: EASE_OUT }}
-        className="space-y-3 sm:space-y-4 px-10"
+        className="space-y-3 sm:space-y-4 px-5 sm:px-10"
       >
         <MarqueeRow
           items={integrationsTopRow}
