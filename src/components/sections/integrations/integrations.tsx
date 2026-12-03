@@ -27,14 +27,14 @@ export function Integrations() {
       aria-labelledby="integrations-heading"
       className="pt-4 pb-20 sm:pb-24"
     >
-      <Container>
+      {/* <Container>
         <h2
           id="integrations-heading"
           className="text-center font-medium text-balance text-sm text-muted-foreground/70"
         >
-          {integrationsTitle}
+          {integrationsTitle} hi there !!!
         </h2>
-      </Container>
+      </Container> */}
 
       <ul className="sr-only">
         {allIntegrations.map((integration) => (

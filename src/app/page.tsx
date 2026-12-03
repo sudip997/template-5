@@ -13,11 +13,11 @@ export default function Home() {
       <Navbar />
       <main className="flex-1">
         <Hero />
-        <Integrations />
         <SignalToAction />
         <Features />
         <UseCases />
         <Testimonials />
+        <Integrations />
         <Pricing />
       </main>
     </>
