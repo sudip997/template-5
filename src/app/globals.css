@@ -248,6 +248,7 @@
   /* Keep the track on its own compositor layer so the edge mask never forces a
      repaint mid-scroll. */
   will-change: transform;
+  backface-visibility: hidden;
 }
 
 .integrations-track[data-direction="right"] {
@@ -260,22 +261,32 @@
   animation-play-state: paused;
 }
 
-/* Fade both ends of a row into the page background. */
+/* Fade both ends of a row into the page background. Two gradient overlays
+   instead of a CSS mask: a mask on the row forces the moving track to be
+   re-rasterised and made the other row stutter whenever one row was hovered. */
 .integrations-fade {
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent,
-    #000 clamp(1.5rem, 10%, 8rem),
-    #000 calc(100% - clamp(1.5rem, 10%, 8rem)),
-    transparent
-  );
-  mask-image: linear-gradient(
-    to right,
-    transparent,
-    #000 clamp(1.5rem, 10%, 8rem),
-    #000 calc(100% - clamp(1.5rem, 10%, 8rem)),
-    transparent
-  );
+  position: relative;
+  isolation: isolate;
+}
+
+.integrations-fade::before,
+.integrations-fade::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  z-index: 1;
+  width: clamp(1.5rem, 10%, 8rem);
+  pointer-events: none;
+}
+
+.integrations-fade::before {
+  left: 0;
+  background: linear-gradient(to right, var(--background), transparent);
+}
+
+.integrations-fade::after {
+  right: 0;
+  background: linear-gradient(to left, var(--background), transparent);
 }
 
 @media (prefers-reduced-motion: reduce) {
