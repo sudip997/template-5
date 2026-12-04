@@ -13,7 +13,7 @@ import {
 } from "./cta-content";
 
 /**
- * The Hero's grid with a stronger blue glow rising from the bottom, so the page
+ * The Hero's grid with a soft blue glow rising from the bottom, so the page
  * ends the way it began. The grid lines stay as subtle as the Hero's.
  */
 function CtaBackground() {
@@ -31,7 +31,7 @@ function CtaBackground() {
           backgroundPosition: "center",
         }}
       />
-      <div className="absolute inset-0 bg-[radial-gradient(70%_80%_at_50%_108%,color-mix(in_oklab,var(--primary)_46%,transparent),transparent_74%),radial-gradient(95%_90%_at_50%_100%,color-mix(in_oklab,var(--primary)_20%,transparent),transparent_75%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(70%_80%_at_50%_108%,color-mix(in_oklab,var(--primary)_22%,transparent),transparent_74%),radial-gradient(95%_90%_at_50%_100%,color-mix(in_oklab,var(--primary)_10%,transparent),transparent_75%)]" />
     </div>
   );
 }
@@ -72,7 +72,7 @@ export function Cta() {
             <div className="mt-9 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
               <a
                 href={ctaPrimary.href}
-                className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 text-[0.9375rem] font-medium text-primary-foreground shadow-lg shadow-primary/30 transition-all hover:bg-primary/90 hover:shadow-primary/45 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:w-auto"
+                className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 text-[0.9375rem] font-medium text-primary-foreground shadow-lg shadow-primary/25 transition-all hover:bg-primary/90 hover:shadow-primary/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:w-auto"
               >
                 {ctaPrimary.label}
                 <IconArrowRight
