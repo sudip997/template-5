@@ -1,6 +1,7 @@
 import { Cta } from "@/components/sections/cta/cta";
 import { Faq } from "@/components/sections/faq/faq";
 import { Features } from "@/components/sections/features/features";
+import { Footer } from "@/components/sections/footer/footer";
 import { Hero } from "@/components/sections/hero/hero";
 import { Integrations } from "@/components/sections/integrations/integrations";
 import { Navbar } from "@/components/sections/navbar/navbar";
@@ -24,6 +25,7 @@ export default function Home() {
         <Faq />
         <Cta />
       </main>
+      <Footer />
     </>
   );
 }
